@@ -1,0 +1,15 @@
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        ana_dict = {}
+        for s in strs:
+            # Sort the string
+            sorted_s = "".join(sorted(s))
+            if sorted_s in ana_dict.keys():
+                ana_dict[sorted_s].append(s)
+            else:
+                ana_dict[sorted_s] = [s]
+        
+        answer = []
+        for k, v in ana_dict.items():
+            answer.append(v)
+        return answer
